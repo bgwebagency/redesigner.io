@@ -30,3 +30,20 @@ test('Redesign Building Button Visible ', async ({ page }) => {
 		page.getByRole('button', { name: 'Redesign Building' }),
 	).toBeVisible()
 })
+
+test('Bedroom images use the correct width on first load', async ({ page }) => {
+	for (const [viewport, width] of [
+		[768, 250],
+		[1536, 400],
+	]) {
+		await page.setViewportSize({ width: viewport, height: 900 })
+		await page.goto(baseURL)
+
+		for (const name of ['Original bedroom', 'Predicted bedroom']) {
+			await expect(page.getByRole('img', { name })).toHaveCSS(
+				'width',
+				`${width}px`,
+			)
+		}
+	}
+})

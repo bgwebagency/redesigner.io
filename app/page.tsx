@@ -2,16 +2,16 @@
 import Image from 'next/image'
 import { Button } from 'greenhouse-react-ui'
 import { useRouter } from 'next/navigation'
-import { useMediaQueries } from '@react-hook/media-query'
 import React from 'react'
 import Loading from './components/Loading'
 
+const bedroomImageProps = {
+	className: 'h-auto w-[300px] md:w-[250px] 2xl:w-[400px]',
+	sizes: '(min-width: 1536px) 400px, (min-width: 768px) 250px, 300px',
+}
+
 export default function Home() {
 	const router = useRouter()
-	const { matches } = useMediaQueries({
-		md: 'only screen and (min-width: 768px)',
-		xxl: 'only screen and (min-width: 1536px)',
-	})
 	const [isLoading, setLoading] = React.useState(false)
 
 	return (
@@ -65,16 +65,18 @@ export default function Home() {
 					<Image
 						src={'/input.jpg'}
 						alt="Original bedroom"
-						width={matches.xxl ? 400 : matches.md ? 250 : 300}
-						height={matches.xxl ? 400 : matches.md ? 250 : 300}
+						width={640}
+						height={427}
+						{...bedroomImageProps}
 					/>
 				</div>
 				<div className="bg-white rounded-2xl p-2 2xl:p-4">
 					<Image
 						src={'/input-predicted.jpg'}
 						alt="Predicted bedroom"
-						width={matches.xxl ? 400 : matches.md ? 250 : 300}
-						height={matches.xxl ? 400 : matches.md ? 250 : 300}
+						width={768}
+						height={512}
+						{...bedroomImageProps}
 					/>
 				</div>
 			</div>
